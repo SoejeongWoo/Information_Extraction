@@ -1,6 +1,9 @@
 # CLAUDE.md
 
-> **최종 업데이트**: 2026-07-16:
+> **최종 업데이트**: 2026-07-23:
+> `docred_data/data/*.json`이 (의도와 달리) Git LFS로 추적되어 LFS storage 과금을 유발하던 것을 발견 — `.gitattributes`에서 LFS 규칙 제거, `git rm --cached`로 추적 해제, `.gitignore`에 등록. 재획득 방법은 `docred_data/README.md` 참고.
+>
+> 이전 (2026-07-16):
 > LLM 호출 비용 최적화 가이드라인 추가 — 대량 호출은 배치 처리를 기본으로, 실행 전 비용 추정 후 확인.
 >
 > 이전 (2026-07-10):

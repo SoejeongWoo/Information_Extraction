@@ -39,6 +39,10 @@ Scripts/dk_gat/logs/
 # DocRED 공식 스코어러의 train fact 캐시 (Scripts/docred_scorer.py가 재생성)
 docred_data/data/_fact_cache/
 
+# 압축 해제된 DocRED 산출물 (용량이 커서 LFS storage 과금 유발 — git LFS 추적 대신 .gitignore로 전환, 2026-07-23)
+# 원본 재획득 방법은 docred_data/README.md 참고
+docred_data/data/*.json
+
 # API 키 등 비밀값 (OpenAI API 키는 절대 커밋 금지 — 환경변수로만 주입)
 .env
 .env.*

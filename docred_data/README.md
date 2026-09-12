@@ -66,6 +66,31 @@ dataset_info:
   dataset_size: 362683939
 ---
 
+> **최종 업데이트**: 2026-07-23:
+> `docred_data/data/*.json`을 Git LFS 추적에서 제외하고 `.gitignore` 처리 — 압축 해제 산출물이라 용량이 커서 LFS storage 과금(하루 66~75 GB-hr)을 유발하고 있었음. 아래 "로컬 데이터 준비" 섹션에 재획득 방법 정리.
+
+## 로컬 데이터 준비
+
+이 저장소는 `docred_data/data/*.json`(압축 해제된 파일)을 더 이상 git으로 추적하지 않는다. 로컬에는 파일이 그대로 남아있지만, 새로 clone하는 사람은 아래 방법으로 준비해야 한다.
+
+### 1) 원본 DocRED — `dev.json` / `test.json` / `train_annotated.json` / `train_distant.json` / `rel_info.json`
+이미 git에 커밋되어 있는 `.json.gz` 압축본을 그대로 풀면 동일한 파일이 나온다:
+```bash
+cd docred_data/data
+gunzip -k dev.json.gz test.json.gz train_annotated.json.gz train_distant.json.gz rel_info.json.gz
+```
+또는 HuggingFace `datasets`로 직접 받기:
+```python
+from datasets import load_dataset
+ds = load_dataset("thunlp/docred")
+```
+
+### 2) Re-DocRED 재정제본 — `dev_revised.json` / `test_revised.json` / `train_revised.json`
+공식 [Re-DocRED 저장소](https://github.com/tonytan48/Re-DocRED)에서 받아 `docred_data/data/`에 그대로 복사한다.
+
+### 3) `train_merged.json` / `train_rag.json`
+현재 이 두 파일을 만드는 스크립트가 저장소에 없다 — `train_merged.json`을 생성했던 노트북(`train_merge_redocred_eda.ipynb`)이 이후 정리 커밋(`f20ca36`)에서 삭제됨. 재생성 방법을 아는 팀원 확인 전까지는 로컬 사본을 삭제하지 말 것.
+
 # Dataset Card for DocRED
 
 ## Table of Contents
